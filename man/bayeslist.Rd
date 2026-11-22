@@ -187,5 +187,5 @@ plot(mod4)
 
 }
 \references{
-Lu, X. and Traunmüller, R. (2021). Improving Studies of Sensitive Topics Using Prior Evidence: A Unified Bayesian Framework for List Experiments, SSRN, \doi{10.2139/ssrn.3871089}.
+Lu, X. and Traunmüller, R. (2026). Improving Studies of Sensitive Topics Using Prior Evidence: An Informative Bayesian Framework for List Experiments, Political Science Research and Methods, \doi{10.1017/psrm.2025.10084}.
 }
