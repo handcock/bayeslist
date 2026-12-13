@@ -61,10 +61,24 @@ fit_single <- bayesICT(
 )
 ```
 
-Summarize the fitted model with a 95% credible interval and plot the posterior distribution of prevalence.
+Summarize the fitted model with a 95% credible interval.
 
 ```r
 summary(fit_single, probs = c(0.025, 0.975))
+```
+
+```text
+                                     mean se_mean      sd     2.5%    97.5%    n_eff    Rhat
+Control items:(Intercept)        -1.00431 0.00272 0.20442 -1.40305 -0.61186 5659.847 0.99999
+Sensitive item:(Intercept)       -0.27983 0.00235 0.17565 -0.62410  0.06275 5568.490 0.99920
+Proportion affirm. on sensitive   0.28882 0.00133 0.09858  0.09906  0.47897 5507.176 1.00003
+```
+
+The summary excerpts show the credible interval endpoints in the `2.5%` and `97.5%` columns and the MCMC diagnostics in `n_eff` and `Rhat`.
+
+Plot the posterior distribution of prevalence.
+
+```r
 plot(fit_single, only_prev = TRUE)
 ```
 
@@ -83,6 +97,13 @@ fit_parsimonious <- bayesICT(
 )
 
 summary(fit_parsimonious, probs = c(0.025, 0.975))
+```
+
+```text
+                                     mean se_mean      sd     2.5%    97.5%    n_eff    Rhat
+Control items:(Intercept)        -0.86726 0.00373 0.17586 -1.22076 -0.52822 2224.010 0.99997
+Sensitive item:(Intercept)       -1.65577 0.01869 0.67043 -3.33695 -0.77095 1287.091 1.00458
+Proportion affirm. on sensitive   0.17697 0.00155 0.07174  0.03432  0.31627 2136.627 1.00119
 ```
 
 ## Double-list example
@@ -120,7 +141,14 @@ fit_double <- bayesICT(
 summary(fit_double, probs = c(0.025, 0.975))
 ```
 
-## Example fit output
+```text
+                                     mean se_mean      sd     2.5%    97.5%    n_eff    Rhat
+Sensitive item:(Intercept)       -0.28084 0.00191 0.18029 -0.64035  0.06613 8929.380 0.99978
+Sensitive item 2:(Intercept)     -0.10309 0.00206 0.17778 -0.45147  0.24598 7465.369 0.99996
+Proportion affirm. on sensitive   0.40171 0.00077 0.07242  0.26083  0.54508 8842.075 0.99965
+```
+
+## Prevalence estimates
 
 These posterior estimates come from the `Proportion affirm. on sensitive` row of each model summary in one run of the examples.
 
